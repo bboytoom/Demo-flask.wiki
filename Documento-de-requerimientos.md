@@ -11,3 +11,15 @@ Chatbot Stock es un aplicación web permite a los usuarios consultar los precios
     - El sistema debe de mostrar siempre las ultimas 10 consultas realizadas por el usuario
 * Gráficos de la variación de los precios
     - El sistema debe ser capaz de generar un gráfico de lineas que representen la variación del precio
+
+
+## Recursos
+
+* Stood: Es un sitio web que ofrece información financiera y datos relacionados con el mercado de valores
+* Endpoints para obtener los precios de las acciones
+    - [https://stooq.com/q/l/?s={STOCK_CODE}.us&f=sd2t2ohlcv&h&e=csv](https://stooq.com/q/l/?s=%7BSTOCK_CODE%7D.us&f=sd2t2ohlcv&h&e=csv)
+
+**NOTA**: Para este proyecto vamos a utilizar el endpoint con el parámetro donde especificamos el tipo de respuesta que en este caso es CSV
+
+
+
