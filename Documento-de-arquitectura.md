@@ -46,7 +46,7 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
 
 ### Persistencia de datos
 
-**Base de datos** 
+**Base de datos** [Diagrama entidad relación](https://github.com/bboytoom/Chatbot-Stock/wiki/Documento-de-arquitectura/_edit#esquema-de-datos)
 
 El motor de base de datos seleccionado para implementar dentro del proyecto es *MySql* debido a su compatibilidad con *SQLAlchemy* que es nuestro herramienta que utilizaremos para acceder y gestionar a los datos de nuestro sistema, asi mismo, decidimos utilizar *MySql* por la gran cantidad de recursos que existe en internet y su estabilidad.
 
@@ -172,3 +172,9 @@ URL: GET {{base_url}}/api/v1/users/{{web_identifier}}/stock-history?symbol_stock
     ]
 }
 ```
+
+### Esquema de datos
+
+![Esquema de datos](https://github.com/bboytoom/Chatbot-Stock/blob/master/utilities/images/data_schema.png)
+
+
