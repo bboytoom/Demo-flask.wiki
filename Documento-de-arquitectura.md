@@ -4,21 +4,43 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
 
 **Backend**
 
-* Endpoint de comunicación Chatbot-Servidor [Estructura propuesta](https://github.com/bboytoom/Chatbot-Stock/wiki/Documento-de-arquitectura/_edit#anexos)
+* Endpoint de comunicación Chatbot-Servidor
     - Esto implica crear un endpoint de tipo *POST* para la comunicación entre la interfaz del *chatbot* y los recursos del servidor.
     - El endpoint debe recibir el símbolo bursátil así como un identificador del usuario para tener una relación al momento de guardar la data.
     - El endpoint debe responder con la información del precio de la acción
+    - El endpoint debe responder con los siguientes status HTTP
         - Si la petición de inserción es correcta debe responder con el código de HTTP *201*
         - Si el símbolo bursátil no existe debe responder con el código HTTP *204*
         - Si el identificador no existe debe de responder con el código HTTP *404*
-        - Si por alguna razón la interfaz web enviá un identificador repetido debe de responde con el siguiente código  HTTP *409*
-        - Si el servidor falla debe responder con el código HTTP 5xx
+        - Si los datos de la inserción no son correctos debe responder el código de HTTP 422
+        - Si el servidor falla debe responder con el código HTTP 5xx*
+
+* Endpoint para la gestión de la información del usuario
+    - Esto implica crear dos endpoints uno de tipo *POST* y otro de tipo *GET*
+        - El endpoint de tipo *POST* debe recibir el identificador que se genera desde el navegador del usuario y así poder identificar de que usuario pertenece la data recolectada
+            - El identificador se decidió que debe ser un *UUID* dado que es un identificador estándar
+            - Ademas del identificador se debe enviar el nombre del usuario para empezar la interacción con el *chatbot*
+                - El nombre del usuario debe ser alfanumérico sin espacios y un máximo de 25 caracteres
+            - El endpoint debe de responder el estado donde se encuentra el usuario con la interacción del chatbot
+            - El endpoint debe responder con los siguientes status HTTP
+                - Si la petición de inserción es correcta debe responder con el código de HTTP *201*
+                - Si los datos de la inserción no son correctos debe responder el código de HTTP 422
+                - Si por alguna razón la interfaz web enviá un identificador repetido debe de responde con el siguiente código  HTTP *409*
+        - El endpoint de tipo *GET* debe de responder el  nombre y el estado de la interacción con el usuario
+            - El endpoint debe responder con los siguientes status HTTP
+                - Si la petición es correcta debe responder con código  HTTP 200
+                - Si el identificador no existe debe de responder con el código HTTP *404*
+
+
+
+
 
 ## Anexos
 
-**Endpoint de comunicación Chatbot-Servidor**
+**Endpoint de comunicación Chatbot-Servidor** 
+
 ```
-{{base_url}}/api/v1/users/{{web_identifier}}/stock-history
+URL: POST {{base_url}}/api/v1/users/{{web_identifier}}/stock-history
 ```
 
 ```json
@@ -38,4 +60,33 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
     "time_stock": "22:00:13"
 }
 ```
- 
+
+**Endpoint para la gestión de la información del usuario** 
+
+```
+URL: POST {{base_url}}/api/v1/users
+```
+
+```json
+{
+    "web_identifier": "7142021f-6bf4-467c-bc32-8ea258dd058f",
+    "name": "blisa"
+}
+```
+
+```json
+{
+    "onboarding": "ONBOARDING_STEP_TWO"
+}
+```
+
+```
+URL: GET {{base_url}}/api/v1/users/{{web_identifier}}
+```
+
+```json
+{
+    "name": "blisa",
+    "onboarding": "ONBOARDING_STEP_ONE"
+}
+```
