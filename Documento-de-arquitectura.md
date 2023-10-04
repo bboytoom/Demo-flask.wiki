@@ -44,6 +44,55 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
 
 
 
+### Persistencia de datos
+
+**Base de datos** 
+
+El motor de base de datos seleccionado para implementar dentro del proyecto es *MySql* debido a su compatibilidad con *SQLAlchemy* que es nuestro herramienta que utilizaremos para acceder y gestionar a los datos de nuestro sistema, asi mismo, decidimos utilizar *MySql* por la gran cantidad de recursos que existe en internet y su estabilidad.
+
+**Esquema de datos**
+
+La base de datos contiene 2 tablas donde se almacenan las peticiones de diferentes usuarios
+
+- Tabla users
+    - *web_identifier:* Un identificador único de la sesión web del usuario.
+        - Este identificador es proporcionado desde el navegador del usuario, debido a que no es requerido un *UUID* que se genere de forma automática en cada inserción
+        - La columna  es un uuid
+    - *name:* El nombre del usuario.
+        - la columna es un varchar de 25 caracteres
+    - *onboarding*: Es el estado que se obtiene después de la interacción con el usuario
+        - La columna  es un enum
+        - Datos aceptados dentro del campo
+            - ONBOARDING_STEP_ONE
+            - ONBOARDING_STEP_TWO
+    - *status:* El estado actual que se encuentra el usuario.
+        - La columna es un booleano
+    - *created_at:* La fecha y hora de creación del registro.
+        - La columna es datetime
+    - *updated_at*: La fecha y hora de la última actualización del registro.
+        - La columna es datetime
+
+- Tabla users historical stock price
+    - *uuid:* Un identificador único para cada registro de precio.
+    - *web_identifier_uuid:* Referencia del userio
+    - *symbol_stock:* El símbolo bursátil de la acción.
+        - La columna es un varchar de 20 caracteres
+    - *open_price:* El precio de apertura de la acción.
+        - La columna es un flotante (4, 3)
+    - *high_price:* El precio máximo alcanzado de la acción.
+        - La columna es un flotante (4, 3)
+    - *low_price:* El precio mínimo alcanzado de la acción.
+        - La columna es un flotante (4, 3)
+    - *close_price:* El precio de cierre de la acción.
+        - La columna es un flotante (4, 3)
+    - *date_stock:* D*ía* en la que ce cerro el mercado.
+        - La columna es un flotante (4, 3)
+    - *time_stock:* Hora en la que ce cerro el mercado.
+        - La columna es un flotante (4, 3)
+    - *created_at:* La fecha y hora de creación del registro.
+        - La columna es datetime
+    - *updated_at:* La fecha y hora de la última actualización del registro.
+        - La columna es datetime
 
 ## Anexos
 
