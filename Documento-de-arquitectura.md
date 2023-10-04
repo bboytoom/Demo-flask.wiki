@@ -4,7 +4,7 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
 
 **Backend**
 
-* Endpoint de comunicación Chatbot-Servidor
+* Endpoint de comunicación Chatbot-Servidor [Estructura propuesta](https://github.com/bboytoom/Chatbot-Stock/wiki/Documento-de-arquitectura/_edit#endpoint-de-comunicaci%C3%B3n-chatbot-servidor)
     - Esto implica crear un endpoint de tipo *POST* para la comunicación entre la interfaz del *chatbot* y los recursos del servidor.
     - El endpoint debe recibir el símbolo bursátil así como un identificador del usuario para tener una relación al momento de guardar la data.
     - El endpoint debe responder con la información del precio de la acción
@@ -15,7 +15,7 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
         - Si los datos de la inserción no son correctos debe responder el código de HTTP 422
         - Si el servidor falla debe responder con el código HTTP 5xx*
 
-* Endpoint para la gestión de la información del usuario
+* Endpoint para la gestión de la información del usuario [Estructura propuesta](https://github.com/bboytoom/Chatbot-Stock/wiki/Documento-de-arquitectura/_edit#endpoint-para-la-gesti%C3%B3n-de-la-informaci%C3%B3n-del-usuario)
     - Esto implica crear dos endpoints uno de tipo *POST* y otro de tipo *GET*
         - El endpoint de tipo *POST* debe recibir el identificador que se genera desde el navegador del usuario y así poder identificar de que usuario pertenece la data recolectada
             - El identificador se decidió que debe ser un *UUID* dado que es un identificador estándar
@@ -31,13 +31,23 @@ Este documento describe la estructura y los alcances del _Chatbot Stock_ que es 
                 - Si la petición es correcta debe responder con código  HTTP 200
                 - Si el identificador no existe debe de responder con el código HTTP *404*
 
+* Endpoint de extracción de precios almacenados por el usuario [Estructura propuesta](https://github.com/bboytoom/Chatbot-Stock/wiki/Documento-de-arquitectura/_edit#endpoint-de-extracci%C3%B3n-de-precios-almacenados-por-el-usuario)
+    - Esto implica crear un endpoint de tipo GET para extraer el historial de los precios asi como tener la habilidad de poder  filtrar el historial con el símbolo bursátil
+        - El endpoint debe responder con los siguientes status HTTP
+            - Si la petición es correcta debe responder con código  HTTP 200
+            - Si el identificador no existe debe de responder con el código HTTP *404*
+    - Este endpoint es importante debido a que es necesario para generar los gráficos del usuario
+
+* Extracción de los precios de las acciones de la fuente principal
+    - Se necesita un helper para leer el CSV que se obtiene de la petición a stooq
+    - Para mejorar el trato del CSV se propone pasar la información del CSV a un objeto pero facilitar el manejo
 
 
 
 
 ## Anexos
 
-**Endpoint de comunicación Chatbot-Servidor** 
+### Endpoint de comunicación Chatbot-Servidor
 
 ```
 URL: POST {{base_url}}/api/v1/users/{{web_identifier}}/stock-history
@@ -61,7 +71,7 @@ URL: POST {{base_url}}/api/v1/users/{{web_identifier}}/stock-history
 }
 ```
 
-**Endpoint para la gestión de la información del usuario** 
+### Endpoint para la gestión de la información del usuario
 
 ```
 URL: POST {{base_url}}/api/v1/users
@@ -88,5 +98,28 @@ URL: GET {{base_url}}/api/v1/users/{{web_identifier}}
 {
     "name": "blisa",
     "onboarding": "ONBOARDING_STEP_ONE"
+}
+```
+
+### Endpoint de extracción de precios almacenados por el usuario
+
+```
+URL: GET {{base_url}}/api/v1/users/{{web_identifier}}
+URL: GET {{base_url}}/api/v1/users/{{web_identifier}}/stock-history?symbol_stock=AAPL
+```
+
+```json
+{
+    "data": [
+        {
+            "close_price": 171.21,
+            "date_stock": "2023-09-29",
+            "high_price": 173.07,
+            "low_price": 170.341,
+            "open_price": 172.02,
+            "symbol_stock": "AAPL",
+            "time_stock": "22:00:15"
+        }
+    ]
 }
 ```
